@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weekly Check-In</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>📅 Weekly Check-In</h1>
+      <p class="subtitle" id="weekRange"></p>
+      <p class="reset-note">Resets every Sunday at midnight</p>
+    </header>
+
+    <div class="today-banner" id="todayBanner"></div>
+
+    <div class="legend">
+      <span class="legend-item"><span class="dot dot-dev"></span> Web Development</span>
+      <span class="legend-item"><span class="dot dot-ps"></span> Problem Solving</span>
+    </div>
+
+    <div class="week-grid" id="weekGrid"></div>
+
+    <div class="streak" id="streakInfo"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

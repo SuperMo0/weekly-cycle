@@ -1,0 +1,255 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #0f0f13;
+  color: #e4e4e7;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 720px;
+}
+
+/* ── Header ── */
+header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  color: #a1a1aa;
+  font-size: 0.9rem;
+}
+
+.reset-note {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: #52525b;
+}
+
+/* ── Today banner ── */
+.today-banner {
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: 600;
+  padding: 14px 20px;
+  border-radius: 14px;
+  margin-bottom: 24px;
+  background: #1a1a24;
+  border: 1px solid #27272f;
+}
+
+.today-banner .highlight-dev {
+  color: #818cf8;
+}
+
+.today-banner .highlight-ps {
+  color: #34d399;
+}
+
+/* ── Legend ── */
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 24px;
+  font-size: 0.82rem;
+  color: #a1a1aa;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-dev {
+  background: #818cf8;
+}
+
+.dot-ps {
+  background: #34d399;
+}
+
+/* ── Week grid ── */
+.week-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.day-card {
+  background: #18181f;
+  border: 1px solid #27272f;
+  border-radius: 16px;
+  padding: 18px 10px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.day-card:hover {
+  border-color: #3f3f50;
+  transform: translateY(-2px);
+}
+
+.day-card.today {
+  border-color: #818cf8;
+  box-shadow: 0 0 20px rgba(129, 140, 248, 0.08);
+}
+
+.day-card.today.ps {
+  border-color: #34d399;
+  box-shadow: 0 0 20px rgba(52, 211, 153, 0.08);
+}
+
+/* Checked-in state */
+.day-card.checked {
+  background: linear-gradient(145deg, #1e1e30, #1a1a28);
+  border-color: #818cf8;
+}
+
+.day-card.checked.ps {
+  border-color: #34d399;
+}
+
+/* Day name */
+.day-name {
+  font-weight: 600;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Task label */
+.day-task {
+  font-size: 0.7rem;
+  color: #71717a;
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+.day-task.dev {
+  color: #818cf880;
+}
+
+.day-task.ps {
+  color: #34d39980;
+}
+
+/* Checkbox circle */
+.check-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #3f3f50;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.day-card.checked .check-circle {
+  border-color: #818cf8;
+  background: #818cf8;
+}
+
+.day-card.checked.ps .check-circle {
+  border-color: #34d399;
+  background: #34d399;
+}
+
+.check-circle svg {
+  width: 18px;
+  height: 18px;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: all 0.3s ease;
+}
+
+.day-card.checked .check-circle svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Date number */
+.day-date {
+  margin-top: 10px;
+  font-size: 0.7rem;
+  color: #52525b;
+}
+
+/* ── Streak info ── */
+.streak {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #71717a;
+  padding: 16px;
+  background: #18181f;
+  border-radius: 14px;
+  border: 1px solid #27272f;
+}
+
+.streak strong {
+  color: #e4e4e7;
+  font-weight: 600;
+}
+
+/* ── Animations ── */
+@keyframes pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.day-card.pop {
+  animation: pop 0.3s ease;
+}
+
+/* ── Responsive ── */
+@media (max-width: 560px) {
+  .week-grid {
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 8px;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  .day-card {
+    padding: 14px 6px 12px;
+  }
+}
